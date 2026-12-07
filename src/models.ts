@@ -1,0 +1,3 @@
+export type Student = { name:string; id:string; course:string; email:string; fee:number; status:'Active'|'Inactive'; autopay?:'Not set up'|'Awaiting bank authorisation'|'Active'; attendancePercent?:number; programRank?:number; };
+export type Payment = { id:string; studentId:string; name:string; amount:number; date:string; status:'Paid'|'Pending'|'Failed'|'Overdue'; method:string; reference:string; category?:string; };
+export type FeeRequest = { id:string; studentId:string; studentName:string; category:string; amount:number; dueDate:string; note:string; reference:string; link:string; createdAt:string; status:'Pending'|'Paid'; };

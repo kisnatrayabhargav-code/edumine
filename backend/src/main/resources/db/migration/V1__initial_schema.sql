@@ -1,0 +1,5 @@
+CREATE TABLE students (id BIGSERIAL PRIMARY KEY, student_number VARCHAR(40) NOT NULL UNIQUE, full_name VARCHAR(160) NOT NULL, email VARCHAR(254) NOT NULL, course VARCHAR(120) NOT NULL, monthly_fee NUMERIC(12,2) NOT NULL CHECK (monthly_fee >= 0), status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE', created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE INDEX idx_students_name ON students(full_name);
+CREATE TABLE payments (id BIGSERIAL PRIMARY KEY, student_id BIGINT NOT NULL REFERENCES students(id), amount NUMERIC(12,2) NOT NULL CHECK (amount > 0), status VARCHAR(20) NOT NULL, reference VARCHAR(80) NOT NULL UNIQUE, method VARCHAR(30) NOT NULL DEFAULT 'DEMO', created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE INDEX idx_payments_student_date ON payments(student_id, created_at DESC);
+CREATE TABLE support_tickets (id BIGSERIAL PRIMARY KEY, student_id BIGINT REFERENCES students(id), subject VARCHAR(180) NOT NULL, category VARCHAR(60) NOT NULL, status VARCHAR(30) NOT NULL DEFAULT 'OPEN', created_at TIMESTAMPTZ NOT NULL DEFAULT now());

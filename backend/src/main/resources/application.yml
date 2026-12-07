@@ -1,0 +1,18 @@
+server:
+  port: ${PORT:8080}
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/edumine}
+    username: ${DATABASE_USERNAME:edumine}
+    password: ${DATABASE_PASSWORD:edumine}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  jackson:
+    default-property-inclusion: non_null
+edumine:
+  demo-mode: ${DEMO_MODE:true}
+  payment-provider: ${PAYMENT_PROVIDER:demo}
