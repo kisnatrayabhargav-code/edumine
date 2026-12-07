@@ -13,6 +13,14 @@ npm run dev
 
 Open the local Vite URL. The site works without a database or payment credentials. The theme preference, demo students, payments, and custom fee requests are stored in this browser's local storage.
 
+## Deploy the frontend to GitHub Pages
+
+The repository includes `.github/workflows/deploy.yml`. A push to `main` builds the Vite frontend and publishes `dist` to GitHub Pages. Vite uses the `/edumine/` base only in GitHub Actions so the repository-hosted URL resolves static assets correctly.
+
+In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Then open the **Actions** tab and wait for “Deploy EDUMINE to GitHub Pages” to finish. The expected site address is `https://kisnatrayabhargav-code.github.io/edumine/`.
+
+This hosts the frontend demo only. The Spring Boot backend is a scaffold and is not connected to the public site; student records and demo transactions stay in each visitor's browser.
+
 ## Demo student access
 
 Open **Login** in the public page and enter one of these student IDs (or its matching email) with password `demo123`:
